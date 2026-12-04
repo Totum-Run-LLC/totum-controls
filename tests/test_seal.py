@@ -751,3 +751,16 @@ def test_status_does_not_expose_mac(store):
     record = store.status(seal.seal_id)
     assert "mac" not in record
     assert record["issued_at"] == seal.issued_at
+
+
+@pytest.mark.parametrize("bad_ttl", [10**18, 10**12])
+def test_mint_seal_rejects_overflow_ttl(bad_ttl):
+    with pytest.raises(SealValidationError, match="timestamp range"):
+        mint_seal(
+            PAYLOAD,
+            secret_key=KEY,
+            purpose=PURPOSE,
+            approver_id="alice",
+            ttl_seconds=bad_ttl,
+            now=T0,
+        )

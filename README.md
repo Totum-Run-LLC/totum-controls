@@ -13,13 +13,16 @@ real-world actions and handle money:
 
 Python 3.10+, standard library only, MIT licensed.
 
-> **About this project.** `totum-controls` is an independent open-source
-> reimplementation of two internal-control patterns described in Totum's public
+> **About this project.** `totum-controls` is a standalone open-source
+> implementation of two internal-control patterns described in Totum's public
 > engineering notes, *"Why We Took the Calculator Away From the AI"* and
-> *"Zero Is a Lie"*. Totum: <https://totum.run> · machine-readable overview:
+> *"Zero Is a Lie"*; it shares no code with the Totum platform. Totum:
+> <https://totum.run> · machine-readable overview:
 > <https://totum.run/llms.txt>.
 
 ## Install
+
+Not on PyPI; install only from this repository:
 
 ```bash
 pip install "git+https://github.com/Totum-Run-LLC/totum-controls.git"
@@ -51,11 +54,13 @@ digest, inside the approved payload.
 ### Why a plain hash is not enough
 
 A bare `sha256(payload)` digest proves content equality only when you compare
-it with a reference digest you already trust. It does not prove origin:
-anything that can compute a hash can produce one, including the agent. If the
-execution boundary only compares hashes supplied alongside the request, an
-agent can "approve" its own work. A keyed HMAC proves the approval came from a
-holder of the key, that is, the approval authority.
+it with a reference digest you already trust (for example, one stored
+server-side outside the agent's reach, as in a managed platform). It does not
+prove origin on its own: anything that can compute a hash can produce one,
+including the agent. If an execution boundary only compares hashes supplied
+alongside an untrusted request, an agent can "approve" its own work. A keyed
+HMAC proves the approval came from a holder of the key, that is, the approval
+authority.
 
 ### The trust boundary
 
@@ -182,7 +187,11 @@ produce different bytes for the same data.
 
 ### The rules
 
-- `Money` stores an exact `int` of cents. `float` and `bool` raise `TypeError`.
+- `Money` stores an exact `int` of minor units (cents), assuming **2 decimal
+  places for all currencies**. Zero-decimal currencies (such as `JPY`) and
+  three-decimal currencies (such as `KWD`) are outside its scope:
+  `Money.parse("100", "JPY").format()` produces `JPY 100.00`. `float` and
+  `bool` raise `TypeError`.
 - `Money.parse` accepts only strings: an optional sign, an optional `$` (USD
   only), digits with well-formed comma grouping, and 0 to 2 decimal places.
   Exponents, `NaN`, `Infinity`, more than 2 decimals, and input over 64

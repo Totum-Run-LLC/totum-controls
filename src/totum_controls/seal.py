@@ -380,7 +380,10 @@ def mint_seal(
     if isinstance(ttl_seconds, bool) or type(ttl_seconds) is not int or ttl_seconds <= 0:
         raise SealValidationError("ttl_seconds must be a positive int")
     issued = _resolve_now(now).replace(microsecond=0)
-    expires = issued + timedelta(seconds=ttl_seconds)
+    try:
+        expires = issued + timedelta(seconds=ttl_seconds)
+    except (OverflowError, ValueError) as exc:
+        raise SealValidationError("ttl_seconds exceeds supported timestamp range") from exc
     claims = {
         "version": CANONICAL_VERSION,
         "seal_id": secrets.token_hex(16) if seal_id is None else seal_id,
