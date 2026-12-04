@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "totum-controls"
+version = "0.1.0"
+description = "Keyed, content-bound, single-use approval seals and integer-cent money with a first-class Unknown."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Totum Run LLC", email = "security@totum.run" }]
+keywords = ["approvals", "hmac", "agents", "money", "integer-cents", "internal-controls"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/Totum-Run-LLC/totum-controls"
+Source = "https://github.com/Totum-Run-LLC/totum-controls"
+Issues = "https://github.com/Totum-Run-LLC/totum-controls/issues"
+
+[project.scripts]
+totum-controls-demo = "totum_controls.demo:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+totum_controls = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
